@@ -11,7 +11,7 @@
 <p align="center">The old GitHub Pages target for Syntax pull request previews.</p>
 
 > [!IMPORTANT]
-> **Retired.** Pull request previews of Syntax now run on a private preview server. No workflow publishes here any more. This repository will be archived and kept read-only for its history. Issues and pull requests go to [syntax-platform/syntax](https://github.com/syntax-platform/syntax).
+> **Retired.** Pull request previews of Syntax now run on a private preview server. No workflow publishes here any more. This repository will be removed. Issues and pull requests go to [syntax-platform/syntax](https://github.com/syntax-platform/syntax).
 
 ## What It Was
 
