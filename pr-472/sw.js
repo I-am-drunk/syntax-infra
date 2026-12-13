@@ -1,7 +1,7 @@
-// Syntax offline app-shell service worker (syntax-shell-7308cb31b7b5)
+// Syntax offline app-shell service worker (syntax-shell-38d6aba453d6)
 const CACHE_PREFIX = "syntax-shell-";
-const CACHE_NAME = "syntax-shell-7308cb31b7b5";
-const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/index-CWJU5H8A.css","./assets/ProfilePage-Dqu1HGQO.css","./assets/settings-CZzFQ8aS.css","./assets/CourseRemakePage-DGdmdncu.css","./assets/DevSemaPage-DcFA4Gjz.css","./assets/UiKitPage-C4vGLmc6.css","./assets/Lane-BtnFycfg.css","./assets/dialog-BI7G5NvI.css","./assets/DevPlanetsPage-WQxIsx9m.css","./assets/planet-DzTkUBB0.css","./assets/CourseFlow-DL6g0m-Z.css","./assets/DevPartsPage-CFZkhly4.css","./assets/pages-Cu5KM26u.css","./assets/demoMods-C3mQ10dE.css","./assets/Sheet-DqlK_Iyz.css","./assets/index-Bqt5E4xk.js"];
+const CACHE_NAME = "syntax-shell-38d6aba453d6";
+const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/index-DRvwZIRN.css","./assets/ProfilePage-Dqu1HGQO.css","./assets/settings-CZzFQ8aS.css","./assets/CourseRemakePage-DGdmdncu.css","./assets/DevSemaPage-DcFA4Gjz.css","./assets/UiKitPage-C4vGLmc6.css","./assets/Lane-BtnFycfg.css","./assets/dialog-BI7G5NvI.css","./assets/DevPlanetsPage-WQxIsx9m.css","./assets/planet-DzTkUBB0.css","./assets/CourseFlow-DL6g0m-Z.css","./assets/DevPartsPage-CFZkhly4.css","./assets/pages-Cu5KM26u.css","./assets/demoMods-C3mQ10dE.css","./assets/Sheet-DqlK_Iyz.css","./assets/index-BJoNYLaK.js"];
 
 self.addEventListener('install', event => {
   event.waitUntil(
