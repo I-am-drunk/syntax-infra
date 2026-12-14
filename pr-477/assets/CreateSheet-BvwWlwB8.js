@@ -1,0 +1,1 @@
+import{j as e,dU as o}from"./index-B-HLoku-.js";import{S as r}from"./Sheet-63HJ3DPo.js";import{b as s,c as i,C as n}from"./ConnectPanel-BjwKHMDJ.js";import"./external-link-CQZy15gd.js";function m({request:t}){return e.jsx(r,{open:t!==null,onClose:o,title:i,description:s,testId:"create-sheet",children:t&&e.jsx(n,{topic:t.topic})})}export{m as CreateSheet};
