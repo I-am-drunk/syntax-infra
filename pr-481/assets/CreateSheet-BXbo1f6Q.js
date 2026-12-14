@@ -1,0 +1,1 @@
+import{j as t,dh as o}from"./index-BQk4phvo.js";import{S as r}from"./Sheet-Dbm2MsKO.js";import{b as s,c as n,C as i}from"./ConnectPanel-CnnUNvKz.js";function C({request:e}){return t.jsx(r,{open:e!==null,onClose:o,title:n,description:s,testId:"create-sheet",children:e&&t.jsx(i,{topic:e.topic})})}export{C as CreateSheet};
