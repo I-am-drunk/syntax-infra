@@ -1,0 +1,1 @@
+.sx-dialog-body{color:var(--sx-ink-muted);font-size:var(--sx-text-body);line-height:var(--sx-leading-body)}.sx-dialog-actions{display:flex;justify-content:flex-end;gap:var(--sx-space-2)}@media(max-width:639px){.sx-dialog-actions>*{flex:1;min-height:48px}}
