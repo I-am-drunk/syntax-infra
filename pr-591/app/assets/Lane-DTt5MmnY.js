@@ -1,1 +1,0 @@
-import{j as l}from"./CapsuleControl-BXwSYPhU.js";function c({ariaLabel:e,size:a="default",testId:t,className:s,children:o,...n}){const i=["sx-lane",a==="compact"?"is-compact":"",s??""].filter(Boolean).join(" ");return l.jsx("div",{role:"region","aria-label":e,className:i,"data-lane-size":a,"data-testid":t,...n,children:o})}export{c as L};
