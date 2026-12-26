@@ -1,0 +1,1 @@
+import{L as r}from"./index-DGFRcN3z.js";import{parser as a}from"./index-DA7UoPM4.js";import{parser as e,configureNesting as t}from"./index-Bq7LUOA9.js";import"./index-BDa3jhPx.js";import"./index-Cob0Fnwr.js";const i=r.define({name:"html",parser:e.configure({wrap:t([{tag:"style",parser:a}])}),languageData:{closeBrackets:{brackets:['"',"{","("]}}});export{i as htmlLanguage};
