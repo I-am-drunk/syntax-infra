@@ -659,7 +659,7 @@
         if (meta) meta.setAttribute('content', strip)
       })()
     </script>
-    <script type="module" crossorigin src="/syntax-infra/pr-705/app/assets/main-DJsKslfU.js"></script>
+    <script type="module" crossorigin src="/syntax-infra/pr-705/app/assets/main-CXlmgTEw.js"></script>
     <link rel="modulepreload" crossorigin href="/syntax-infra/pr-705/app/assets/CapsuleControl-BWho1vyc.js">
     <link rel="modulepreload" crossorigin href="/syntax-infra/pr-705/app/assets/realCourses-BJ1NTA_O.js">
     <link rel="modulepreload" crossorigin href="/syntax-infra/pr-705/app/assets/is-ref-object-EaytT4PH.js">
@@ -667,7 +667,7 @@
     <link rel="preload" as="style" crossorigin href="/syntax-infra/pr-705/app/assets/main-BM5xyZn4.css" onload="if(this.rel!=='stylesheet'){this.rel='stylesheet';return}this.onload=null;for(const twin of document.querySelectorAll('link[rel=stylesheet]')){if(twin===this||twin.href!==this.href)continue;if(twin.sheet)twin.remove();else twin.addEventListener('load',twin.remove)}"><noscript><link rel="stylesheet" crossorigin href="/syntax-infra/pr-705/app/assets/main-BM5xyZn4.css"></noscript>
     <link rel="preload" as="script" href="https://touched-wahoo-9451.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js" crossorigin="anonymous">
     <link rel="preconnect" href="https://touched-wahoo-9451.clerk.accounts.dev">
-      <meta name="syntax-build" content="511da85" />
+      <meta name="syntax-build" content="ce5df85" />
   <style>/* On Dev, Alpha and Beta the bar of a lesson is a sky: by day a vivid sky whose
    white clouds become the page, by night deep space; violet with stars on Beta, a sunrise with stars on Alpha, teal with a blueprint's lines on Dev.
    It is painted behind the bar, which keeps its size and everything in it, as T3 Code's is (MIT,
@@ -987,7 +987,9 @@ html[data-channel='dev'][data-theme='dark']{--sky-clouds:url("data:image/svg+xml
           })
         }
         // A script waits for the styles written before it, so the page is never seen without them.
-        document.write(still.css + '<script>showStill()<\/script>')
+        // They stand apart, so they go with the picture: after an update they are the styles of an older Syntax. The mark on
+        // their addresses keeps the real page from taking them for its own.
+        document.write('<div id="boot-styles">' + still.css.replace(/(\.css)"/g, '$1#still"') + '</div><script>showStill()<\/script>')
       })()
     </script>
   </body>
