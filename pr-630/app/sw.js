@@ -1,7 +1,8 @@
-// Syntax offline app-shell service worker (syntax-shell-73b5bdf33001)
+// Syntax offline app-shell service worker (syntax-shell-10e265141fff)
 const CACHE_PREFIX = "syntax-shell-";
-const CACHE_NAME = "syntax-shell-73b5bdf33001";
-const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/courseCover-dBUXqOHq.css","./assets/lesson-CEFHCf6N.css","./assets/flatSky-2P01ar9C.css","./assets/logReportSheet-CMz3K6Gx.css","./assets/GetPage-DZOnPLOg.css","./assets/StepSwap-DnunbY-j.css","./assets/ConnectPage-BM82352P.css","./assets/Lane-toDRwbfG.css","./assets/TextBox-CC0Fv3R1.css","./assets/Island-CG8QlgJe.css","./assets/Page-Bfk-cZSB.css","./assets/ConfirmDialog-C1xW6RMH.css","./assets/DevStatesList-DCd134GT.css","./assets/PopupsPage-C36BhuvL.css","./assets/AiMark-CuKVepgO.css","./assets/DevPartsPage-BkeLYNeU.css","./assets/AddPage-Cjfe2mOU.css","./assets/LookBack-B8bOaZzY.css","./assets/LessonPlayer-B--G5hhy.css","./assets/UiKitPage-BIQI_Cbk.css","./assets/showcase-CETM6-B8.css","./assets/CreateSpace-0OSHrVyR.css","./assets/AiWindowDevPage-DZ2CfcqE.css","./assets/CourseRemakePage-CarEff7w.css","./assets/profile-BSstQIUo.css","./assets/SettingsPage-CBissPNd.css","./assets/CommunityPage-IFtTN-jh.css","./assets/CreateApp-Cskichsi.css","./assets/index-BQiCpamc.css","./assets/ProfilePage-D7fTHHyW.css","./assets/pages-DpAALQHf.css","./assets/CapsuleControl-O5iTHQvY.css","./assets/main-BR3969re.css","./assets/index-DyEw4FX2.css","./assets/showcase-CvxSVk2A.js","./assets/main-Bao2IC3O.js"];
+const CACHE_NAME = "syntax-shell-10e265141fff";
+const LANGUAGE_CACHE = "syntax-languages-v1";
+const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/courseCover-dBUXqOHq.css","./assets/lesson-CEFHCf6N.css","./assets/flatSky-2P01ar9C.css","./assets/logReportSheet-CMz3K6Gx.css","./assets/GetPage-DZOnPLOg.css","./assets/StepSwap-DnunbY-j.css","./assets/ConnectPage-BM82352P.css","./assets/Lane-toDRwbfG.css","./assets/TextBox-CC0Fv3R1.css","./assets/Island-CG8QlgJe.css","./assets/Page-Bfk-cZSB.css","./assets/ConfirmDialog-C1xW6RMH.css","./assets/DevStatesList-DCd134GT.css","./assets/program-DwXa8egr.css","./assets/PopupsPage-C36BhuvL.css","./assets/AiMark-CuKVepgO.css","./assets/DevPartsPage-BkeLYNeU.css","./assets/AddPage-Cjfe2mOU.css","./assets/LookBack-8Ev_Cdgq.css","./assets/LessonPlayer-B--G5hhy.css","./assets/UiKitPage-BIQI_Cbk.css","./assets/showcase-CETM6-B8.css","./assets/CreateSpace-0OSHrVyR.css","./assets/AiWindowDevPage-DZ2CfcqE.css","./assets/profile-BSstQIUo.css","./assets/SettingsPage-CBissPNd.css","./assets/CommunityPage-IFtTN-jh.css","./assets/CreateApp-Cskichsi.css","./assets/CourseRemakePage-T9kkS_0S.css","./assets/index-BQiCpamc.css","./assets/ProfilePage-D7fTHHyW.css","./assets/Workspace-BMe88XVT.css","./assets/pages-Cencf7pX.css","./assets/CapsuleControl-CPdHkjFh.css","./assets/main-BR3969re.css","./assets/index-DyEw4FX2.css","./assets/showcase-C0n81iAM.js","./assets/main-BQLt16NB.js"];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -70,6 +71,24 @@ self.addEventListener('fetch', event => {
             }),
           ),
         ),
+    );
+    return;
+  }
+
+  // A language stays from release to release. A newer file takes the place of the one with the same name.
+  const language = /\/assets\/(.+)-[\w-]{8}(\.(?:wasm|bin))$/.exec(url.pathname);
+  if (language) {
+    event.respondWith(
+      caches.open(LANGUAGE_CACHE).then(cache =>
+        cache.match(request).then(cached => cached || fetch(request).then(response => {
+          if (!response || !response.ok) return response;
+          const copy = response.clone();
+          event.waitUntil(cache.keys().then(kept => Promise.all(kept
+            .filter(old => old.url !== request.url && old.url.replace(/-[\w-]{8}(\.\w+)$/, '$1').endsWith('/assets/' + language[1] + language[2]))
+            .map(old => cache.delete(old)))).then(() => cache.put(request, copy)));
+          return response;
+        })),
+      ),
     );
     return;
   }
