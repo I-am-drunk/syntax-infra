@@ -1,1 +1,0 @@
-import{c as r}from"./check-BJ_kCoKj.js";import{c as t}from"./CapsuleControl-COefvczC.js";import{s as i}from"./kinds-Capvo2Ig.js";import"./doc-3qrZ--Mp.js";import"./plot-D-jGy1eO.js";import"./schemas-zbB2nnqK.js";import"./main-CB7_VX4B.js";import"./realCourses-BJ1NTA_O.js";import"./is-ref-object-Bcmc-R8s.js";const n=o=>r(t(o).input,i);export{n as checkSiteCourse};
