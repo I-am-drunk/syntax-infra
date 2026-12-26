@@ -1,1 +1,0 @@
-import{t as e}from"./nudge.esVTs57X.js";for(let t of document.querySelectorAll(`.letters`))e(t);
