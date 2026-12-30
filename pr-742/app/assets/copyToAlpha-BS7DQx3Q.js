@@ -1,0 +1,1 @@
+import"./main-BF-KfJV2.js";import"./CapsuleControl-BHqPrJZc.js";import"./realCourses-BJ1NTA_O.js";import"./Menu-DtrmCUOJ.js";import"./is-ref-object-oBFODsum.js";async function m(){}export{m as copyToAlpha};
