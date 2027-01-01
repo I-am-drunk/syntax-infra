@@ -1,8 +1,8 @@
-// Syntax offline app-shell service worker (syntax-shell-0f4648594c35)
+// Syntax offline app-shell service worker (syntax-shell-1dc6d585a6e8)
 const CACHE_PREFIX = "syntax-shell-";
-const CACHE_NAME = "syntax-shell-0f4648594c35";
+const CACHE_NAME = "syntax-shell-1dc6d585a6e8";
 const LANGUAGE_CACHE = "syntax-languages-v1";
-const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/lesson-B_GfiTNn.css","./assets/courseCover-dBUXqOHq.css","./assets/flatSky-DUC3thOL.css","./assets/logReportSheet-CMz3K6Gx.css","./assets/GetPage-DZOnPLOg.css","./assets/StepSwap-DnunbY-j.css","./assets/ConnectPage-Cvm3FCmD.css","./assets/LogsPage-BaWObbJD.css","./assets/Lane-toDRwbfG.css","./assets/TextBox-CC0Fv3R1.css","./assets/Island-CG8QlgJe.css","./assets/Page-Bfk-cZSB.css","./assets/ConfirmDialog-C1xW6RMH.css","./assets/program-DwXa8egr.css","./assets/DevRoom-D-fNxYo4.css","./assets/PopupsPage-C36BhuvL.css","./assets/katex-T38y1Snw.css","./assets/AiMark-CuKVepgO.css","./assets/DevPartsPage-BkeLYNeU.css","./assets/AddCourseSheet-BIXIPIkK.css","./assets/intro-B5t_Y4TG.css","./assets/Menu-C6CJ_t37.css","./assets/LookBack-DfiSW54K.css","./assets/LogView-CQ3cX240.css","./assets/UiKitPage-BIQI_Cbk.css","./assets/LessonPlayer-LF3vaS3a.css","./assets/showcase-DrLJf7_d.css","./assets/assignments-DkkC6t0M.css","./assets/CreateSpace-QklbWciT.css","./assets/AiWindowDevPage-DZ2CfcqE.css","./assets/DevPage-M1HQqaZy.css","./assets/profile-BSstQIUo.css","./assets/SettingsPage-DR2PSozB.css","./assets/CreateApp-Bgx_L4zR.css","./assets/CommunityPage-CX-xbrwq.css","./assets/index-BQiCpamc.css","./assets/CourseRemakePage-DlcqC08a.css","./assets/ProfilePage-l_gSi40Z.css","./assets/pages-D_JYZxkG.css","./assets/CapsuleControl-D_Mi40ma.css","./assets/Workspace-k-Lh2mLn.css","./assets/main-M6I22OcI.css","./assets/index-ZMJy7F-0.css","./assets/showcase-ForSA2CQ.js","./assets/main-BMdPFJfM.js"];
+const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/lesson-B_GfiTNn.css","./assets/flatSky-DUC3thOL.css","./assets/logReportSheet-CMz3K6Gx.css","./assets/GetPage-DZOnPLOg.css","./assets/AddCourseSheet-BIXIPIkK.css","./assets/ConnectPage-Cvm3FCmD.css","./assets/LogsPage-BaWObbJD.css","./assets/Lane-toDRwbfG.css","./assets/TextBox-CC0Fv3R1.css","./assets/CourseCover-dBUXqOHq.css","./assets/Island-CG8QlgJe.css","./assets/Page-Bfk-cZSB.css","./assets/ConfirmDialog-C1xW6RMH.css","./assets/program-DwXa8egr.css","./assets/DevRoom-D-fNxYo4.css","./assets/PopupsPage-C36BhuvL.css","./assets/katex-T38y1Snw.css","./assets/AiMark-CuKVepgO.css","./assets/DevPartsPage-BkeLYNeU.css","./assets/intro-B5t_Y4TG.css","./assets/Menu-C6CJ_t37.css","./assets/LookBack-DfiSW54K.css","./assets/LogView-CQ3cX240.css","./assets/UiKitPage-BIQI_Cbk.css","./assets/LessonPlayer-LF3vaS3a.css","./assets/showcase-DrLJf7_d.css","./assets/assignments-DkkC6t0M.css","./assets/CreateSpace-QklbWciT.css","./assets/DevPage-M1HQqaZy.css","./assets/profile-BSstQIUo.css","./assets/SettingsPage-DR2PSozB.css","./assets/AiWindowDevPage-sU8VnOze.css","./assets/CreateApp-BPp5nM--.css","./assets/index-BQiCpamc.css","./assets/CourseRemakePage-DlcqC08a.css","./assets/ProfilePage-l_gSi40Z.css","./assets/pages-D_JYZxkG.css","./assets/CapsuleControl-D_Mi40ma.css","./assets/Workspace-k-Lh2mLn.css","./assets/main-D_BBsc7z.css","./assets/index-ZMJy7F-0.css","./assets/showcase-DH5uhrKl.js","./assets/main-BD8pJij8.js"];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -52,7 +52,7 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     // The pages beside Syntax keep their own copy, so none of them is ever shown in Syntax's place.
-    const beside = /^(community|showcase)(\.html)?$/.exec(path);
+    const beside = /^(showcase)(\.html)?$/.exec(path);
     const page = beside ? './' + beside[1] + '.html' : './index.html';
     event.respondWith(
       fetch(request)
