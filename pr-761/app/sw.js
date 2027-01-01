@@ -1,8 +1,8 @@
-// Syntax offline app-shell service worker (syntax-shell-fa74fd2a8ea5)
+// Syntax offline app-shell service worker (syntax-shell-a486205485e8)
 const CACHE_PREFIX = "syntax-shell-";
-const CACHE_NAME = "syntax-shell-fa74fd2a8ea5";
+const CACHE_NAME = "syntax-shell-a486205485e8";
 const LANGUAGE_CACHE = "syntax-languages-v1";
-const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/lesson-B_GfiTNn.css","./assets/flatSky-D0HSR3Q-.css","./assets/logReportSheet-CMz3K6Gx.css","./assets/GetPage-DZOnPLOg.css","./assets/AddCourseSheet-BIXIPIkK.css","./assets/ConnectPage-Cvm3FCmD.css","./assets/LogsPage-BaWObbJD.css","./assets/Lane-toDRwbfG.css","./assets/TextBox-CC0Fv3R1.css","./assets/CourseCover-dBUXqOHq.css","./assets/Island-CG8QlgJe.css","./assets/Page-Bfk-cZSB.css","./assets/ConfirmDialog-DrMtKoZ-.css","./assets/program-DwXa8egr.css","./assets/DevRoom-D-fNxYo4.css","./assets/PopupsPage-C36BhuvL.css","./assets/AiMark-CuKVepgO.css","./assets/DevPartsPage-BkeLYNeU.css","./assets/intro-B5t_Y4TG.css","./assets/LookBack-DfiSW54K.css","./assets/LogView-CQ3cX240.css","./assets/UiKitPage-BIQI_Cbk.css","./assets/Menu-C6CJ_t37.css","./assets/LessonPlayer-LF3vaS3a.css","./assets/showcase-DrLJf7_d.css","./assets/assignments-Cj2Gvju-.css","./assets/MathsPad-3VQC1DbZ.css","./assets/Divider-C046bebM.css","./assets/CreateSpace-QklbWciT.css","./assets/DevPage-M1HQqaZy.css","./assets/profile-BSstQIUo.css","./assets/SettingsPage-DR2PSozB.css","./assets/AiWindowDevPage-hhor0UYY.css","./assets/CreateApp-BPp5nM--.css","./assets/index-BQiCpamc.css","./assets/CourseRemakePage-DlcqC08a.css","./assets/ProfilePage-l_gSi40Z.css","./assets/CapsuleControl-BT6FlPIT.css","./assets/pages-DdasBVyX.css","./assets/Workspace-D91F30KL.css","./assets/main-DB-yJa5s.css","./assets/index-ZMJy7F-0.css","./assets/showcase-BB83smHz.js","./assets/main-mamLdLVQ.js"];
+const PRECACHE_URLS = ["./","./index.html","./favicon.svg","./assets/lesson-B_GfiTNn.css","./assets/flatSky-D0HSR3Q-.css","./assets/logReportSheet-CMz3K6Gx.css","./assets/GetPage-DZOnPLOg.css","./assets/AddCourseSheet-BIXIPIkK.css","./assets/ConnectPage-Cvm3FCmD.css","./assets/LogsPage-BaWObbJD.css","./assets/Lane-toDRwbfG.css","./assets/TextBox-CC0Fv3R1.css","./assets/CourseCover-dBUXqOHq.css","./assets/Island-CG8QlgJe.css","./assets/Page-Bfk-cZSB.css","./assets/ConfirmDialog-DrMtKoZ-.css","./assets/program-DwXa8egr.css","./assets/DevRoom-D-fNxYo4.css","./assets/PopupsPage-C36BhuvL.css","./assets/AiMark-CuKVepgO.css","./assets/DevPartsPage-BkeLYNeU.css","./assets/intro-B5t_Y4TG.css","./assets/LookBack-DfiSW54K.css","./assets/LogView-CQ3cX240.css","./assets/UiKitPage-BIQI_Cbk.css","./assets/Menu-C6CJ_t37.css","./assets/LessonPlayer-LF3vaS3a.css","./assets/showcase-DrLJf7_d.css","./assets/assignments-Cj2Gvju-.css","./assets/MathsPad-3VQC1DbZ.css","./assets/Divider-C046bebM.css","./assets/CreateSpace-QklbWciT.css","./assets/DevPage-M1HQqaZy.css","./assets/profile-BSstQIUo.css","./assets/SettingsPage-DR2PSozB.css","./assets/AiWindowDevPage-hhor0UYY.css","./assets/CreateApp-BPp5nM--.css","./assets/index-BQiCpamc.css","./assets/CourseRemakePage-DlcqC08a.css","./assets/ProfilePage-l_gSi40Z.css","./assets/CapsuleControl-DQbcHPYG.css","./assets/Workspace-v0ySqZVv.css","./assets/pages-Cf5lnhfU.css","./assets/main-Dl9mVChB.css","./assets/index-ZMJy7F-0.css","./assets/showcase-BNidcVNq.js","./assets/main-wUkEI3kY.js"];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -49,6 +49,8 @@ self.addEventListener('fetch', event => {
   if (request.headers?.has('authorization')) return;
   const path = url.pathname.slice(scopeUrl.pathname.length);
   if (/^(api|oauth|\.well-known)(\/|$)/.test(path)) return;
+  // A page in a frame of a lesson. Kept as a page of Syntax, it would open in Syntax's place.
+  if (/^simulations\//.test(path)) return;
 
   if (request.mode === 'navigate') {
     // The pages beside Syntax keep their own copy, so none of them is ever shown in Syntax's place.
