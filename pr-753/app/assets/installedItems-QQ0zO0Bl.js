@@ -1,1 +1,0 @@
-const l=n=>({id:n.id,name:n.name,completedLessons:0,totalLessons:0,hasOpenedLesson:!1,hue:n.cover?.hue??"blue",art:n.cover?.art??"letter",disabled:!1});function s(n,d){const t=new Map(d.map(e=>[e.id,e]));return n.map(e=>{const a=t.get(e.id);return{id:e.id,name:e.name,enabled:a?.enabled??e.enabled,saved:!!a,brokenReason:a?.brokenReason??null,cover:l(e)}})}export{l as p,s as r};
