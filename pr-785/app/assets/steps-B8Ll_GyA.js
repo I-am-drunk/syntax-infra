@@ -1,4 +1,0 @@
-const f=/^\s*\$([^$]+)\$\s*(?:\(([^()$]*(?:\$[^$]+\$[^()$]*)*)\))?[.,;]?\s*$/,c=/^(?:=|<|>|≤|≥|≈|≠|\\(?:leq?|geq?|approx|neq?|to|rightarrow)(?![a-zA-Z]))/;function u(n){let s=0;for(let t=0;t<n.length;t++){const e=n[t];if(e==="{"||n.startsWith("\\left",t))s++;else if(e==="}"||n.startsWith("\\right",t)&&!n.startsWith("\\rightarrow",t))s--;else if(!s&&c.test(n.slice(t)))return[n.slice(0,t).trim(),n.slice(t).trim()]}return["",n.trim()]}function l(n){const s=f.exec(n);if(!s)return null;const[t,e]=u(s[1]),i=s[2]?.trim();return{left:t,right:e,...i?{note:i}:{}}}function h(n){const s=[];let t=[],e=0,i=!1;for(const o of n.split(`
-`)){t.push(o),/^\s*(?:```|~~~)/.test(o)&&(i=!i);const r=i?null:l(o);r&&(r.note&&e++,s.push(t.join(`
-`)),t=[])}return e<2?null:(t.length&&s.push([s.pop(),...t].join(`
-`)),s)}export{h as m,l as s};

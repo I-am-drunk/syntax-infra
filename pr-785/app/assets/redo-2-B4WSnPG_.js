@@ -1,0 +1,1 @@
+import{v as e}from"./CapsuleControl-DsxPgynM.js";const o={name:"minus",size:24,node:[["path",{d:"M5 12h14",key:"1ays0h"}]]};o.node;const s=e(o),a={name:"redo-2",size:24,node:[["path",{d:"m15 14 5-5-5-5",key:"12vg1m"}],["path",{d:"M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13",key:"6uklza"}]]};a.node;const t=e(a);export{s as M,t as R};

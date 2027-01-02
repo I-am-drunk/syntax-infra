@@ -1,1 +1,0 @@
-import{y as s,z as i}from"./CapsuleControl-BXWAmABG.js";import{c as p}from"./check-CNUGLSHd.js";import{s as m}from"./lessonTypes-CnoMcmbU.js";import"./point-CMfaRXFJ.js";import"./said-BH518CkL.js";import"./entry-Cq7nlqKE.js";import"./run-Bkgdq6XL.js";import"./declaration-MtzzTszK.js";const y=(o,r,t,e)=>p(s(i(o,r,t,e)).input,m);export{y as checkSiteCourse};
