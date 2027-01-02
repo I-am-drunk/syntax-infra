@@ -1,0 +1,1 @@
+import{P as r}from"./main-Baa-Nk9-.js";const a=s=>r(s.subject?.trim()||"General");function l(s){const e=new Map;for(const t of s){const{id:o,name:n}=a(t);e.set(o,{categoryId:o,name:n,lessons:t.lessons+(e.get(o)?.lessons??0)})}return[...e.values()]}export{l as p,a as s};
